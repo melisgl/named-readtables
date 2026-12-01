@@ -37,7 +37,7 @@
 
 (pax:defsection @links-and-systems (:title "Links and Systems")
   "The official repository is <https://github.com/melisgl/named-readtables>,
-  and this document in available in various formats on
+  and this document is available in various formats on
   <https://fixnum.com> for the latest version."
   ("named-readtables" asdf:system))
 

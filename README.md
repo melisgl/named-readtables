@@ -5,16 +5,25 @@
 ## Table of Contents
 
 - [1 Introduction][7831]
+
     - [1.1 Links and Systems][b13e]
+
     - [1.2 Acknowledgements][76be]
+
 - [2 Overview][f7fa]
+
     - [2.1 Notes on the API][7326]
+
     - [2.2 Important API idiosyncrasies][6b83]
+
     - [2.3 Preregistered Readtables][8115]
+
     - [2.4 Examples][911e]
+
 - [3 Reference][4e14]
 
 ###### \[in package EDITOR-HINTS.NAMED-READTABLES with nicknames NAMED-READTABLES\]
+
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40INTRODUCTION-20MGL-PAX-3ASECTION-29"></a>
 
 ## 1 Introduction
@@ -46,29 +55,37 @@ readtables in a *modular* way. In particular:
 
 - it makes it possible to use multiple inheritance between readtables.
 
-
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40LINKS-AND-SYSTEMS-20MGL-PAX-3ASECTION-29"></a>
 
 ### 1.1 Links and Systems
 
 The official repository is <https://github.com/melisgl/named-readtables>,
-and this document in available in various formats on
+and this document is available in various formats on
 <https://fixnum.com> for the latest version.
 
 <a id="x-28-22named-readtables-22-20ASDF-2FSYSTEM-3ASYSTEM-29"></a>
 
-- [system] **"named-readtables"**
+- \[system\] **"named-readtables"**
 
-    - _Version:_ 0.9
-    - _Description:_ Library that creates a namespace for readtables akin
-        to the namespace of packages.
-    - _Licence:_ BSD, see LICENSE
-    - _Author:_ Tobias C. Rittweiler <trittweiler@common-lisp.net>
-    - _Maintainer:_ Gábor Melis <mega@retes.hu>
-    - _Mailto:_ [mega@retes.hu](mailto:mega@retes.hu)
-    - _Homepage:_ <https://github.com/melisgl/named-readtables>
-    - _Bug tracker:_ <https://github.com/melisgl/named-readtables/issues>
-    - _Source control:_ [GIT](https://github.com/melisgl/named-readtables.git)
+    - *Version:* 0.9
+
+    - *Description:* Library that creates a namespace for readtables akin
+    to the namespace of packages.
+
+    - *Licence:* BSD, see LICENSE
+
+    - *Author:* Tobias C. Rittweiler <trittweiler@common-lisp.net>
+
+    - *Maintainer:* Gábor Melis <mega@retes.hu>
+
+    - *Mailto:* [mega@retes.hu](mailto:mega@retes.hu)
+
+    - *Homepage:* <https://github.com/melisgl/named-readtables>
+
+    - *Bug tracker:* <https://github.com/melisgl/named-readtables/issues>
+
+    - *Source control:* [GIT](https://github.com/melisgl/named-readtables.git)
+
     - *Depends on:* mgl-pax-bootstrap
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40ACKNOWLEDGEMENTS-20MGL-PAX-3ASECTION-29"></a>
@@ -102,7 +119,6 @@ effort.
     FIND-READTABLE            -   FIND-PACKAGE
     READTABLE-NAME            -   PACKAGE-NAME
     LIST-ALL-NAMED-READTABLES -   LIST-ALL-PACKAGES
-
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40API-IDIOSYNCRASIES-20MGL-PAX-3ASECTION-29"></a>
 
@@ -172,7 +188,6 @@ and the API of packages.
     definition, wrap the `DEFREADTABLE` and the reader-macro function
     definitions in an explicit `EVAL-WHEN`.
 
-
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40PREREGISTERED-20MGL-PAX-3ASECTION-29"></a>
 
 ### 2.3 Preregistered Readtables
@@ -183,7 +198,6 @@ and the API of packages.
 - `:MODERN` designates a *case-preserving* *standard-readtable*.
 
 - `:CURRENT` designates the *current readtable*.
-
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40EXAMPLES-20MGL-PAX-3ASECTION-29"></a>
 
@@ -216,117 +230,116 @@ and the API of packages.
 ...
 ```
 
-
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40REFERENCE-20MGL-PAX-3ASECTION-29"></a>
 
 ## 3 Reference
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3ADEFREADTABLE-20MGL-PAX-3AMACRO-29"></a>
 
-- [macro] **DEFREADTABLE** *NAME &BODY OPTIONS*
+- \[macro\] **DEFREADTABLE** *NAME \&BODY OPTIONS*
 
     Define a new named readtable, whose name is given by the symbol `NAME`.
     Or, if a readtable is already registered under that name, redefine
     that one.
-    
+
     The readtable can be populated using the following `OPTIONS`:
-    
+
     - If the first element of `OPTIONS` is a string then it is associated
       with the readtable as in `(SETF (DOCUMENTATION NAME 'READTABLE)
       DOCSTRING)`.
-    
+
     - `(:MERGE READTABLE-DESIGNATORS+)`
-    
+
         Merge the macro character definitions from the readtables
         designated into the new readtable being defined as per
         [`MERGE-READTABLES-INTO`][1625]. The copied options are
         `:DISPATCH-MACRO-CHAR`, `:MACRO-CHAR` and `:SYNTAX-FROM`, but not
         [`READTABLE-CASE`][48f1].
-    
+
         If no `:MERGE` clause is given, an empty readtable is used. See
         [`MAKE-READTABLE`][fd4c].
-    
+
     - `(:FUSE READTABLE-DESIGNATORS+)`
-    
+
         Like `:MERGE` except:
-    
+
         Error conditions of type [`READER-MACRO-CONFLICT`][eab7] that are signaled
         during the merge operation will be silently *continued*. It
         follows that reader macros in earlier entries will be
         overwritten by later ones. For backward compatibility, `:FUZE` is
         accepted as an alias of `:FUSE`.
-    
+
     - `(:DISPATCH-MACRO-CHAR MACRO-CHAR SUB-CHAR FUNCTION)`
-    
+
         Define a new sub character `SUB-CHAR` for the dispatching macro
         character `MACRO-CHAR`, per [`SET-DISPATCH-MACRO-CHARACTER`][5b1b]. You
         probably have to define `MACRO-CHAR` as a dispatching macro
         character by the following option first.
-    
+
     - `(:MACRO-CHAR MACRO-CHAR FUNCTION [NON-TERMINATING-P])`
-    
+
         Define a new macro character in the readtable, per
         [`SET-MACRO-CHARACTER`][a8c1]. If `FUNCTION` is the keyword
         `:DISPATCH`, `MACRO-CHAR` is made a dispatching macro character,
         per [`MAKE-DISPATCH-MACRO-CHARACTER`][1ee4].
-    
+
     - `(:SYNTAX-FROM FROM-READTABLE-DESIGNATOR FROM-CHAR TO-CHAR)`
-    
+
         Set the character syntax of `TO-CHAR` in the readtable being
         defined to the same syntax as `FROM-CHAR` as per
         [`SET-SYNTAX-FROM-CHAR`][3867].
-    
+
     - `(:CASE CASE-MODE)`
-    
+
         Defines the *case sensitivity mode* of the resulting readtable.
-    
+
     Any number of option clauses may appear. The options are grouped by
     their type, but in each group the order the options appeared
     textually is preserved. The following groups exist and are executed
     in the following order: `:MERGE` and `:FUSE` (one group), `:CASE`,
     `:MACRO-CHAR` and `:DISPATCH-MACRO-CHAR` (one group), finally
     `:SYNTAX-FROM`.
-    
+
     > *Notes*:
-    
+
     > - The readtable is defined at load-time. If you want to have it
     >   available at compilation time -- say to use its reader-macros in the
     >   same file as its definition -- you have to wrap the `DEFREADTABLE`
     >   form in an explicit [`EVAL-WHEN`][9c9c].
-    
+
     > - On redefinition, the target readtable is made empty first before
     >   it's refilled according to the clauses.
-    
+
     > - `NIL`, `:STANDARD`, `:COMMON-LISP`, `:MODERN`, and `:CURRENT` are
     >   [Preregistered Readtables][8115] names.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AIN-READTABLE-20MGL-PAX-3AMACRO-29"></a>
 
-- [macro] **IN-READTABLE** *NAME*
+- \[macro\] **IN-READTABLE** *NAME*
 
     Set [`*READTABLE*`][b79a] to the readtable referred to by the symbol `NAME` and
     return the readtable. This may signal [`READTABLE-DOES-NOT-EXIST`][02bf].
-    
+
     - Everything `IN-READTABLE` does is also performed at [compile time][27c6] if the call appears as a [top level form][0f52].
-    
+
     - The effects of `IN-READTABLE` are file-local since both [`COMPILE-FILE`][0b69]
       and [`LOAD`][b5ec] rebind `*READTABLE*`.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AMAKE-READTABLE-20FUNCTION-29"></a>
 
-- [function] **MAKE-READTABLE** *&OPTIONAL NAME &KEY MERGE*
+- \[function\] **MAKE-READTABLE** *\&OPTIONAL NAME \&KEY MERGE*
 
     Creates and returns a new readtable under the specified
     `NAME`.
-    
+
     `MERGE` takes a list of [`NAMED-READTABLE-DESIGNATOR`][4e61]s and specifies the
     readtables the new readtable is created from. (See the `:MERGE` clause
     of [`DEFREADTABLE`][6a02] for details.)
-    
+
     If `MERGE` is `NIL`, an empty readtable is used instead.
-    
+
     If `NAME` is not given, an anonymous empty readtable is returned.
-    
+
     > *Note:* An empty readtable is a readtable where each character's
     > syntax is the same as in the *standard readtable* except that each
     > macro character has been made a constituent. Basically: whitespace
@@ -334,28 +347,28 @@ and the API of packages.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AMERGE-READTABLES-INTO-20FUNCTION-29"></a>
 
-- [function] **MERGE-READTABLES-INTO** *RESULT-READTABLE &REST NAMED-READTABLES*
+- \[function\] **MERGE-READTABLES-INTO** *RESULT-READTABLE \&REST NAMED-READTABLES*
 
     Copy macro character definitions of each readtable in
     `NAMED-READTABLES` into `RESULT-READTABLE`.
-    
+
     If a macro character appears in more than one of the readtables,
     i.e. if a conflict is discovered during the merge, an error of type
     [`READER-MACRO-CONFLICT`][eab7] is signaled.
-    
+
     The copied options are `:DISPATCH-MACRO-CHAR`, `:MACRO-CHAR` and
     `:SYNTAX-FROM`, but not [`READTABLE-CASE`][48f1].
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AFIND-READTABLE-20FUNCTION-29"></a>
 
-- [function] **FIND-READTABLE** *NAME*
+- \[function\] **FIND-READTABLE** *NAME*
 
     Looks for the readtable specified by `NAME` and returns it if it is
     found. Returns `NIL` otherwise.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AENSURE-READTABLE-20FUNCTION-29"></a>
 
-- [function] **ENSURE-READTABLE** *NAME &OPTIONAL DEFAULT*
+- \[function\] **ENSURE-READTABLE** *NAME \&OPTIONAL DEFAULT*
 
     Looks up the readtable specified by `NAME` and returns it if it's found.
     If it is not found, it registers the readtable designated by `DEFAULT`
@@ -365,7 +378,7 @@ and the API of packages.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3ARENAME-READTABLE-20FUNCTION-29"></a>
 
-- [function] **RENAME-READTABLE** *OLD-NAME NEW-NAME*
+- \[function\] **RENAME-READTABLE** *OLD-NAME NEW-NAME*
 
     Replaces the associated name of the readtable designated by
     `OLD-NAME` with `NEW-NAME`. If a readtable is already registered under
@@ -374,53 +387,53 @@ and the API of packages.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADTABLE-NAME-20FUNCTION-29"></a>
 
-- [function] **READTABLE-NAME** *NAMED-READTABLE*
+- \[function\] **READTABLE-NAME** *NAMED-READTABLE*
 
     Returns the name of the readtable designated by `NAMED-READTABLE`,
     or `NIL`.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREGISTER-READTABLE-20FUNCTION-29"></a>
 
-- [function] **REGISTER-READTABLE** *NAME READTABLE*
+- \[function\] **REGISTER-READTABLE** *NAME READTABLE*
 
     Associate `READTABLE` with `NAME`. Returns the readtable.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AUNREGISTER-READTABLE-20FUNCTION-29"></a>
 
-- [function] **UNREGISTER-READTABLE** *NAMED-READTABLE*
+- \[function\] **UNREGISTER-READTABLE** *NAMED-READTABLE*
 
     Remove the association of `NAMED-READTABLE`. Returns `T` if successfull,
     `NIL` otherwise.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3ACOPY-NAMED-READTABLE-20FUNCTION-29"></a>
 
-- [function] **COPY-NAMED-READTABLE** *NAMED-READTABLE*
+- \[function\] **COPY-NAMED-READTABLE** *NAMED-READTABLE*
 
     Like [`COPY-READTABLE`][6d9f] but takes a [`NAMED-READTABLE-DESIGNATOR`][4e61] as argument.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3ALIST-ALL-NAMED-READTABLES-20FUNCTION-29"></a>
 
-- [function] **LIST-ALL-NAMED-READTABLES**
+- \[function\] **LIST-ALL-NAMED-READTABLES**
 
     Returns a list of all registered readtables. The returned list is
     guaranteed to be fresh, but may contain duplicates.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3ANAMED-READTABLE-DESIGNATOR-20TYPE-29"></a>
 
-- [type] **NAMED-READTABLE-DESIGNATOR**
+- \[type\] **NAMED-READTABLE-DESIGNATOR**
 
     Either a symbol or a readtable itself.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADTABLE-ERROR-20CONDITION-29"></a>
 
-- [condition] **READTABLE-ERROR** *[ERROR][d162]*
+- \[condition\] **READTABLE-ERROR** *[ERROR][d162]*
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADER-MACRO-CONFLICT-20CONDITION-29"></a>
 
-- [condition] **READER-MACRO-CONFLICT** *[READTABLE-ERROR][371c]*
+- \[condition\] **READER-MACRO-CONFLICT** *[READTABLE-ERROR][371c]*
 
     Continuable.
-    
+
     This condition is signaled during the merge process if a reader
     macro (be it a macro character or the sub character of a dispatch
     macro character) is present in the both source and the target
@@ -428,47 +441,79 @@ and the API of packages.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADTABLE-DOES-ALREADY-EXIST-20CONDITION-29"></a>
 
-- [condition] **READTABLE-DOES-ALREADY-EXIST** *[READTABLE-ERROR][371c]*
+- \[condition\] **READTABLE-DOES-ALREADY-EXIST** *[READTABLE-ERROR][371c]*
 
     Continuable.
 
 <a id="x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADTABLE-DOES-NOT-EXIST-20CONDITION-29"></a>
 
-- [condition] **READTABLE-DOES-NOT-EXIST** *[READTABLE-ERROR][371c]*
+- \[condition\] **READTABLE-DOES-NOT-EXIST** *[READTABLE-ERROR][371c]*
 
-  [02bf]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADTABLE-DOES-NOT-EXIST-20CONDITION-29 "EDITOR-HINTS.NAMED-READTABLES:READTABLE-DOES-NOT-EXIST CONDITION"
-  [0b69]: http://www.lispworks.com/documentation/HyperSpec/Body/f_cmp_fi.htm "COMPILE-FILE (MGL-PAX:CLHS FUNCTION)"
-  [0f52]: http://www.lispworks.com/documentation/HyperSpec/Body/26_glo_t.htm#top_level_form "\"top level form\" (MGL-PAX:CLHS MGL-PAX:GLOSSARY-TERM)"
-  [125e]: http://www.lispworks.com/documentation/HyperSpec/Body/m_in_pkg.htm "IN-PACKAGE (MGL-PAX:CLHS MGL-PAX:MACRO)"
-  [1625]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AMERGE-READTABLES-INTO-20FUNCTION-29 "EDITOR-HINTS.NAMED-READTABLES:MERGE-READTABLES-INTO FUNCTION"
-  [1ee4]: http://www.lispworks.com/documentation/HyperSpec/Body/f_mk_dis.htm "MAKE-DISPATCH-MACRO-CHARACTER (MGL-PAX:CLHS FUNCTION)"
-  [27c6]: http://www.lispworks.com/documentation/HyperSpec/Body/26_glo_c.htm#compile_time "\"compile time\" (MGL-PAX:CLHS MGL-PAX:GLOSSARY-TERM)"
-  [371c]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADTABLE-ERROR-20CONDITION-29 "EDITOR-HINTS.NAMED-READTABLES:READTABLE-ERROR CONDITION"
-  [3867]: http://www.lispworks.com/documentation/HyperSpec/Body/f_set_sy.htm "SET-SYNTAX-FROM-CHAR (MGL-PAX:CLHS FUNCTION)"
-  [48f1]: http://www.lispworks.com/documentation/HyperSpec/Body/f_rdtabl.htm "READTABLE-CASE (MGL-PAX:CLHS FUNCTION)"
-  [4e14]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40REFERENCE-20MGL-PAX-3ASECTION-29 "Reference"
-  [4e61]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3ANAMED-READTABLE-DESIGNATOR-20TYPE-29 "EDITOR-HINTS.NAMED-READTABLES:NAMED-READTABLE-DESIGNATOR TYPE"
-  [5b1b]: http://www.lispworks.com/documentation/HyperSpec/Body/f_set__1.htm "SET-DISPATCH-MACRO-CHARACTER (MGL-PAX:CLHS FUNCTION)"
-  [6a02]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3ADEFREADTABLE-20MGL-PAX-3AMACRO-29 "EDITOR-HINTS.NAMED-READTABLES:DEFREADTABLE MGL-PAX:MACRO"
-  [6b83]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40API-IDIOSYNCRASIES-20MGL-PAX-3ASECTION-29 "Important API idiosyncrasies"
-  [6d9f]: http://www.lispworks.com/documentation/HyperSpec/Body/f_cp_rdt.htm "COPY-READTABLE (MGL-PAX:CLHS FUNCTION)"
-  [7326]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40API-NOTES-20MGL-PAX-3ASECTION-29 "Notes on the API"
-  [76be]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40ACKNOWLEDGEMENTS-20MGL-PAX-3ASECTION-29 "Acknowledgements"
-  [7831]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40INTRODUCTION-20MGL-PAX-3ASECTION-29 "Introduction"
-  [78ad]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADTABLE-DOES-ALREADY-EXIST-20CONDITION-29 "EDITOR-HINTS.NAMED-READTABLES:READTABLE-DOES-ALREADY-EXIST CONDITION"
-  [8115]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40PREREGISTERED-20MGL-PAX-3ASECTION-29 "Preregistered Readtables"
-  [911e]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40EXAMPLES-20MGL-PAX-3ASECTION-29 "Examples"
-  [9b43]: http://www.lispworks.com/documentation/HyperSpec/Body/m_defpkg.htm "DEFPACKAGE (MGL-PAX:CLHS MGL-PAX:MACRO)"
-  [9c9c]: http://www.lispworks.com/documentation/HyperSpec/Body/s_eval_w.htm "EVAL-WHEN (MGL-PAX:CLHS MGL-PAX:MACRO)"
-  [a8c1]: http://www.lispworks.com/documentation/HyperSpec/Body/f_set_ma.htm "SET-MACRO-CHARACTER (MGL-PAX:CLHS FUNCTION)"
-  [b13e]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40LINKS-AND-SYSTEMS-20MGL-PAX-3ASECTION-29 "Links and Systems"
-  [b5ec]: http://www.lispworks.com/documentation/HyperSpec/Body/f_load.htm "LOAD (MGL-PAX:CLHS FUNCTION)"
-  [b79a]: http://www.lispworks.com/documentation/HyperSpec/Body/v_rdtabl.htm "*READTABLE* (MGL-PAX:CLHS VARIABLE)"
-  [d162]: http://www.lispworks.com/documentation/HyperSpec/Body/e_error.htm "ERROR (MGL-PAX:CLHS CONDITION)"
-  [eab7]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADER-MACRO-CONFLICT-20CONDITION-29 "EDITOR-HINTS.NAMED-READTABLES:READER-MACRO-CONFLICT CONDITION"
-  [ee2d]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AIN-READTABLE-20MGL-PAX-3AMACRO-29 "EDITOR-HINTS.NAMED-READTABLES:IN-READTABLE MGL-PAX:MACRO"
-  [f7fa]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40OVERVIEW-20MGL-PAX-3ASECTION-29 "Overview"
-  [fd4c]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AMAKE-READTABLE-20FUNCTION-29 "EDITOR-HINTS.NAMED-READTABLES:MAKE-READTABLE FUNCTION"
+[02bf]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADTABLE-DOES-NOT-EXIST-20CONDITION-29 "EDITOR-HINTS.NAMED-READTABLES:READTABLE-DOES-NOT-EXIST CONDITION"
+
+[0b69]: http://www.lispworks.com/documentation/HyperSpec/Body/f_cmp_fi.htm "COMPILE-FILE (MGL-PAX:CLHS FUNCTION)"
+
+[0f52]: http://www.lispworks.com/documentation/HyperSpec/Body/26_glo_t.htm#top_level_form "\"top level form\" (MGL-PAX:CLHS MGL-PAX:GLOSSARY-TERM)"
+
+[125e]: http://www.lispworks.com/documentation/HyperSpec/Body/m_in_pkg.htm "IN-PACKAGE (MGL-PAX:CLHS MGL-PAX:MACRO)"
+
+[1625]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AMERGE-READTABLES-INTO-20FUNCTION-29 "EDITOR-HINTS.NAMED-READTABLES:MERGE-READTABLES-INTO FUNCTION"
+
+[1ee4]: http://www.lispworks.com/documentation/HyperSpec/Body/f_mk_dis.htm "MAKE-DISPATCH-MACRO-CHARACTER (MGL-PAX:CLHS FUNCTION)"
+
+[27c6]: http://www.lispworks.com/documentation/HyperSpec/Body/26_glo_c.htm#compile_time "\"compile time\" (MGL-PAX:CLHS MGL-PAX:GLOSSARY-TERM)"
+
+[371c]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADTABLE-ERROR-20CONDITION-29 "EDITOR-HINTS.NAMED-READTABLES:READTABLE-ERROR CONDITION"
+
+[3867]: http://www.lispworks.com/documentation/HyperSpec/Body/f_set_sy.htm "SET-SYNTAX-FROM-CHAR (MGL-PAX:CLHS FUNCTION)"
+
+[48f1]: http://www.lispworks.com/documentation/HyperSpec/Body/f_rdtabl.htm "READTABLE-CASE (MGL-PAX:CLHS FUNCTION)"
+
+[4e14]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40REFERENCE-20MGL-PAX-3ASECTION-29 "Reference"
+
+[4e61]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3ANAMED-READTABLE-DESIGNATOR-20TYPE-29 "EDITOR-HINTS.NAMED-READTABLES:NAMED-READTABLE-DESIGNATOR TYPE"
+
+[5b1b]: http://www.lispworks.com/documentation/HyperSpec/Body/f_set__1.htm "SET-DISPATCH-MACRO-CHARACTER (MGL-PAX:CLHS FUNCTION)"
+
+[6a02]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3ADEFREADTABLE-20MGL-PAX-3AMACRO-29 "EDITOR-HINTS.NAMED-READTABLES:DEFREADTABLE MGL-PAX:MACRO"
+
+[6b83]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40API-IDIOSYNCRASIES-20MGL-PAX-3ASECTION-29 "Important API idiosyncrasies"
+
+[6d9f]: http://www.lispworks.com/documentation/HyperSpec/Body/f_cp_rdt.htm "COPY-READTABLE (MGL-PAX:CLHS FUNCTION)"
+
+[7326]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40API-NOTES-20MGL-PAX-3ASECTION-29 "Notes on the API"
+
+[76be]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40ACKNOWLEDGEMENTS-20MGL-PAX-3ASECTION-29 "Acknowledgements"
+
+[7831]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40INTRODUCTION-20MGL-PAX-3ASECTION-29 "Introduction"
+
+[78ad]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADTABLE-DOES-ALREADY-EXIST-20CONDITION-29 "EDITOR-HINTS.NAMED-READTABLES:READTABLE-DOES-ALREADY-EXIST CONDITION"
+
+[8115]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40PREREGISTERED-20MGL-PAX-3ASECTION-29 "Preregistered Readtables"
+
+[911e]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40EXAMPLES-20MGL-PAX-3ASECTION-29 "Examples"
+
+[9b43]: http://www.lispworks.com/documentation/HyperSpec/Body/m_defpkg.htm "DEFPACKAGE (MGL-PAX:CLHS MGL-PAX:MACRO)"
+
+[9c9c]: http://www.lispworks.com/documentation/HyperSpec/Body/s_eval_w.htm "EVAL-WHEN (MGL-PAX:CLHS MGL-PAX:MACRO)"
+
+[a8c1]: http://www.lispworks.com/documentation/HyperSpec/Body/f_set_ma.htm "SET-MACRO-CHARACTER (MGL-PAX:CLHS FUNCTION)"
+
+[b13e]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40LINKS-AND-SYSTEMS-20MGL-PAX-3ASECTION-29 "Links and Systems"
+
+[b5ec]: http://www.lispworks.com/documentation/HyperSpec/Body/f_load.htm "LOAD (MGL-PAX:CLHS FUNCTION)"
+
+[b79a]: http://www.lispworks.com/documentation/HyperSpec/Body/v_rdtabl.htm "*READTABLE* (MGL-PAX:CLHS VARIABLE)"
+
+[d162]: http://www.lispworks.com/documentation/HyperSpec/Body/e_error.htm "ERROR (MGL-PAX:CLHS CONDITION)"
+
+[eab7]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AREADER-MACRO-CONFLICT-20CONDITION-29 "EDITOR-HINTS.NAMED-READTABLES:READER-MACRO-CONFLICT CONDITION"
+
+[ee2d]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AIN-READTABLE-20MGL-PAX-3AMACRO-29 "EDITOR-HINTS.NAMED-READTABLES:IN-READTABLE MGL-PAX:MACRO"
+
+[f7fa]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3A-40OVERVIEW-20MGL-PAX-3ASECTION-29 "Overview"
+
+[fd4c]: #x-28EDITOR-HINTS-2ENAMED-READTABLES-3AMAKE-READTABLE-20FUNCTION-29 "EDITOR-HINTS.NAMED-READTABLES:MAKE-READTABLE FUNCTION"
 
 * * *
 ###### \[generated by [MGL-PAX](https://github.com/melisgl/mgl-pax)\]
